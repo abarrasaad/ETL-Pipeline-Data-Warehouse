@@ -1,23 +1,29 @@
 import pandas as pd
-from sqlalchemy import MetaData, Table
+from sqlalchemy import MetaData, Table, text
 from sqlalchemy.dialects.postgresql import insert
 from utils.logger import logger
 
 def charger_dimension(df: pd.DataFrame, table_name: str, engine):
     """
     Charge une table de dimension dans PostgreSQL.
-    J'utilise la stratégie 'replace' pour écraser et recharger la table à chaque run.
+    On utilise TRUNCATE CASCADE pour vider la table sans détruire sa structure (PK/FK),
+    puis on utilise 'append' pour insérer les données.
     """
+    # 1. Vider la table proprement tout en gardant l'architecture SQL
+    with engine.begin() as conn:
+        conn.execute(text(f"TRUNCATE TABLE dwh_mexora.{table_name} CASCADE;"))
+
+    # 2. Insérer les données
     df.to_sql(
         name=table_name,
         con=engine,
         schema='dwh_mexora',
-        if_exists='replace',
+        if_exists='append', 
         index=False,
         method='multi',
         chunksize=1000
     )
-    logger.info(f"[LOAD] {table_name} : {len(df)} lignes chargées (replace)")
+    logger.info(f"[LOAD] {table_name} : {len(df)} lignes chargées (truncate + append)")
 
 def charger_faits(df: pd.DataFrame, engine):
     """

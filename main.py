@@ -36,13 +36,11 @@ def run_pipeline():
         logger.info("--- PHASE BUILD SCHÉMA EN ÉTOILE ---")
         dim_temps = build_dim_temps('2022-01-01', '2025-12-31')
         dim_produit = build_dim_produit(df_produits_raw) 
-        
-        # FIX 3: On passe df_commandes au lieu de df_segments
         dim_client = build_dim_client(df_clients, df_commandes)
         dim_region = build_dim_region(df_regions_raw)
         
-        df_commandes_raw.rename(columns={'id_livreur': 'id_livreur_nk'}, inplace=True)
-        dim_livreur = build_dim_livreur(df_commandes_raw)
+        # On utilise le dataframe nettoyé (df_commandes) qui a déjà géré les valeurs nulles
+        dim_livreur = build_dim_livreur(df_commandes)
         
         fait_ventes = build_fait_ventes(df_commandes, dim_temps, dim_client, dim_produit, dim_region, dim_livreur)
 
@@ -53,7 +51,7 @@ def run_pipeline():
         from load.loader import charger_dimension, charger_faits
         
         # À ADAPTER AVEC TES IDENTIFIANTS POSTGRESQL LOCAUX
-        engine = create_engine("postgresql://postgres:password@localhost:5432/mexora_dwh")
+        engine = create_engine("postgresql://postgres:98540@localhost:5432/mexora_dwh")
         
         # Chargement des dimensions
         charger_dimension(dim_temps, 'dim_temps', engine)
@@ -62,7 +60,7 @@ def run_pipeline():
         charger_dimension(dim_region, 'dim_region', engine)
         charger_dimension(dim_livreur, 'dim_livreur', engine)
         
-        # charger_faits(fait_ventes, engine) # Décommenter après la création des tables SQL (Phase 3)
+        charger_faits(fait_ventes, engine) 
 
         duree = (datetime.now() - start).seconds
         logger.info("=" * 60)

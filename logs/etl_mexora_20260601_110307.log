@@ -1,0 +1,41 @@
+2026-06-01 11:03:08,305 - INFO - ============================================================
+2026-06-01 11:03:08,305 - INFO - DÉMARRAGE PIPELINE ETL MEXORA (PHASE 2)
+2026-06-01 11:03:08,305 - INFO - ============================================================
+2026-06-01 11:03:08,306 - INFO - --- PHASE EXTRACT ---
+2026-06-01 11:03:08,431 - INFO - [EXTRACT] Commandes : 50000 lignes extraites depuis data/commandes_mexora.csv
+2026-06-01 11:03:08,434 - INFO - [EXTRACT] Produits : 57 lignes extraites depuis data/produits_mexora.json
+2026-06-01 11:03:08,456 - INFO - [EXTRACT] Clients : 5150 lignes extraites depuis data/clients_mexora.csv
+2026-06-01 11:03:08,460 - INFO - [EXTRACT] Régions : 30 lignes extraites depuis data/regions_maroc.csv
+2026-06-01 11:03:08,460 - INFO - --- PHASE TRANSFORM ---
+2026-06-01 11:03:08,486 - INFO - [TRANSFORM] R1 doublons : 1500 lignes supprimées
+2026-06-01 11:03:13,636 - INFO - [TRANSFORM] R2 dates : 0 dates invalides supprimées
+2026-06-01 11:03:13,775 - INFO - [TRANSFORM] R5 quantités : 458 lignes supprimées (quantité <= 0 ou invalide)
+2026-06-01 11:03:13,810 - INFO - [TRANSFORM] R6 prix : 739 commandes test supprimées (prix <= 0)
+2026-06-01 11:03:13,816 - INFO - [TRANSFORM] R7 livreurs : 3216 valeurs manquantes remplacées par '-1'
+2026-06-01 11:03:13,816 - INFO - [TRANSFORM] Commandes finalisées : 50000 -> 47303 lignes (2697 supprimées au total)
+2026-06-01 11:03:13,822 - INFO - [TRANSFORM] R4 emails : 168 emails invalides ou manquants détectés
+2026-06-01 11:03:13,834 - INFO - [TRANSFORM] R1 doublons : 309 clients en doublon supprimés
+2026-06-01 11:03:13,838 - INFO - [TRANSFORM] R2 sexe : Valeurs standardisées vers 'm', 'f' ou 'inconnu'
+2026-06-01 11:03:13,846 - INFO - [TRANSFORM] R3 dates de naissance : 99 âges invalides supprimés
+2026-06-01 11:03:13,847 - INFO - [TRANSFORM] Clients finalisés : 5150 -> 4841 lignes
+2026-06-01 11:03:13,847 - INFO - --- PHASE BUILD SCHÉMA EN ÉTOILE ---
+2026-06-01 11:03:13,891 - INFO - [TRANSFORM] DIM_TEMPS : 1461 jours générés (2022-01-01 à 2025-12-31)
+2026-06-01 11:03:13,894 - INFO - [TRANSFORM] DIM_PRODUIT : 57 produits (dont 9 inactifs)
+2026-06-01 11:03:13,905 - INFO - [TRANSFORM] Segmentation : 751 clients analysés
+2026-06-01 11:03:13,917 - INFO - [TRANSFORM] DIM_CLIENT : 4841 clients
+2026-06-01 11:03:13,920 - INFO - [TRANSFORM] Segments — Gold: 501, Silver: 131, Bronze: 4209
+2026-06-01 11:03:13,922 - INFO - [TRANSFORM] DIM_REGION : 30 régions
+2026-06-01 11:03:13,928 - INFO - [TRANSFORM] DIM_LIVREUR : 51 livreurs (dont 1 inconnu)
+2026-06-01 11:03:14,381 - WARNING - [TRANSFORM] FAIT_VENTES : 2778 lignes sans correspondance dimension supprimées
+2026-06-01 11:03:14,382 - INFO - [TRANSFORM] FAIT_VENTES : 44525 lignes construites
+2026-06-01 11:03:14,384 - INFO - [TRANSFORM] CA total HT : 1,836,769,954.75 MAD
+2026-06-01 11:03:14,384 - INFO - [TRANSFORM] CA total TTC : 2,204,123,945.31 MAD
+2026-06-01 11:03:14,386 - INFO - --- PHASE LOAD ---
+2026-06-01 11:03:15,184 - INFO - [LOAD] dim_temps : 1461 lignes chargées (truncate + append)
+2026-06-01 11:03:16,481 - INFO - [LOAD] dim_client : 4841 lignes chargées (truncate + append)
+2026-06-01 11:03:16,527 - INFO - [LOAD] dim_produit : 57 lignes chargées (truncate + append)
+2026-06-01 11:03:16,557 - INFO - [LOAD] dim_region : 30 lignes chargées (truncate + append)
+2026-06-01 11:03:16,586 - INFO - [LOAD] dim_livreur : 51 lignes chargées (truncate + append)
+2026-06-01 11:03:16,586 - INFO - ============================================================
+2026-06-01 11:03:16,587 - INFO - PIPELINE TERMINÉ AVEC SUCCÈS EN 8 SECONDES
+2026-06-01 11:03:16,587 - INFO - ============================================================

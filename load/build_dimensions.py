@@ -70,7 +70,7 @@ def build_dim_temps(date_debut: str = DIM_TEMPS_START,
                    'libelle_jour', 'libelle_mois', 'est_weekend',
                    'est_ferie_maroc', 'periode_ramadan']
     
-    logging.info(f"[TRANSFORM] DIM_TEMPS : {len(df)} jours générés ({date_debut} → {date_fin})")
+    logging.info(f"[TRANSFORM] DIM_TEMPS : {len(df)} jours générés ({date_debut} à {date_fin})")
     return df[output_cols]
 
 
